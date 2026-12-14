@@ -346,10 +346,10 @@ def analisis_penjualan():
     )
 
 
+
 # =====================================
 # HALAMAN 3: PREDIKSI
 # =====================================
-
 
 def prediksi():
 
@@ -372,13 +372,15 @@ def prediksi():
         ]
     )
 
-    st.write("Model yang dipilih:", model_choice)
+    # Menentukan model berdasarkan pilihan pengguna
+    if model_choice == "Linear Regression":
+        selected_model = linear_model
+    else:
+        selected_model = random_forest_model
 
-    st.info(
-        "Model berhasil dimuat dan siap digunakan "
-        "untuk melakukan prediksi."
+    st.success(
+        f"Model aktif: {model_choice}"
     )
-
 
     st.divider()
 
@@ -403,16 +405,27 @@ def prediksi():
         hide_index=True
     )
 
-
     st.divider()
 
     st.subheader("🔮 Prediksi Pendapatan Hari Berikutnya")
 
     # Mengambil data historis
-    historical = daily.sort_values("Date").reset_index(drop=True)
+    historical = daily.sort_values(
+        "Date"
+    ).reset_index(drop=True)
+
+    if len(historical) < 7:
+        st.error(
+            "Data historis minimal harus memiliki 7 hari "
+            "untuk melakukan prediksi."
+        )
+        return
 
     # Menentukan tanggal prediksi
-    next_date = historical["Date"].iloc[-1] + pd.Timedelta(days=1)
+    next_date = (
+        historical["Date"].iloc[-1]
+        + pd.Timedelta(days=1)
+    )
 
     # Membuat 8 fitur untuk prediksi
     next_features = pd.DataFrame([{
@@ -439,60 +452,31 @@ def prediksi():
         hide_index=True
     )
 
-
-    # Melakukan prediksi menggunakan kedua model
-    linear_prediction = linear_model.predict(next_features)[0]
-
-    random_forest_prediction = random_forest_model.predict(next_features)[0]
+    # Menjalankan model yang dipilih saja
+    prediction = selected_model.predict(
+        next_features
+    )[0]
 
     st.divider()
 
     st.subheader("📊 Hasil Prediksi Pendapatan")
 
-    col1, col2 = st.columns(2)
-
-    col1.metric(
-        "Linear Regression",
-        f"GBP {linear_prediction:,.2f}"
+    st.metric(
+        label=f"Prediksi {model_choice}",
+        value=f"GBP {prediction:,.2f}"
     )
 
-    col2.metric(
-        "Random Forest",
-        f"GBP {random_forest_prediction:,.2f}"
+    st.success(
+        f"Berdasarkan model {model_choice}, "
+        f"estimasi pendapatan pada "
+        f"{next_date.strftime('%d %B %Y')} "
+        f"adalah GBP {prediction:,.2f}."
     )
 
     st.caption(
         "Hasil merupakan estimasi pendapatan harian "
         "berdasarkan data historis."
     )
-
-
-    st.divider()
-
-    st.subheader("📈 Perbandingan Prediksi Model")
-
-    comparison = pd.DataFrame({
-        "Model": [
-            "Linear Regression",
-            "Random Forest"
-        ],
-        "Prediksi Pendapatan": [
-            linear_prediction,
-            random_forest_prediction
-        ]
-    })
-
-    st.bar_chart(
-        comparison.set_index("Model"),
-        use_container_width=True
-    )
-
-    st.dataframe(
-        comparison,
-        use_container_width=True,
-        hide_index=True
-    )
-
 
 # =====================================
 # HALAMAN 4: EVALUASI MODEL
