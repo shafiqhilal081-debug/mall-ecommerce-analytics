@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import joblib
+from textwrap import dedent
 
 # =====================================
 # KONFIGURASI APLIKASI
@@ -505,14 +506,264 @@ def evaluasi_model():
 
 
 # =====================================
+# LANDING PAGE
+# =====================================
+
+
+def landing_page():
+
+    st.markdown("""
+        <style>
+        .hero-section {
+            padding: 65px 25px 35px;
+            background: linear-gradient(135deg, #EEF2FF 0%, #F8FAFC 55%, #F5F3FF 100%);
+            border: 1px solid #E0E7FF;
+            border-radius: 24px;
+            margin-bottom: 30px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #E0E7FF;
+            color: #4338CA;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .hero-title {
+            font-size: 52px;
+            font-weight: 850;
+            line-height: 1.12;
+            color: #172554;
+            letter-spacing: -1.8px;
+            margin-bottom: 20px;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(90deg, #2563EB, #7C3AED);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-description {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #64748B;
+            max-width: 650px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card {
+            background: #FFFFFF;
+            padding: 26px 23px;
+            border-radius: 18px;
+            border: 1px solid #E2E8F0;
+            min-height: 205px;
+            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .feature-icon {
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            color: #172554;
+            font-size: 19px;
+            font-weight: 750;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .section-heading {
+            color: #172554;
+            font-size: 23px;
+            font-weight: 750;
+            margin: 25px 0 18px;
+        }
+
+        .footer-text {
+            color: #94A3B8;
+            font-size: 13px;
+            text-align: center;
+            padding: 18px 0;
+        }
+        </style>
+    """, unsafe_allow_html=True)
+
+    
+    # HERO SECTION
+    st.html("""
+<div class="hero-section">
+    <div class="hero-badge">
+        ✨ E-COMMERCE DATA INTELLIGENCE
+    </div>
+
+    <div class="hero-title">
+        Mall E-Commerce<br>
+        <span class="hero-gradient">Analytics</span>
+    </div>
+
+    <p class="hero-description">
+        Discover valuable insights from e-commerce sales data.
+        Analyze revenue trends, identify top-performing products,
+        and explore machine learning predictions to support
+        smarter business decisions.
+    </p>
+</div>
+""")
+    if st.button("🚀 Explore Analytics", type="primary"):
+        st.switch_page(dashboard_page)
+
+    st.markdown(
+        '<div class="section-heading">Explore Our Features</div>',
+        unsafe_allow_html=True
+    )
+
+    
+    # FEATURE CARDS
+    col1, col2, col3 = st.columns(
+    [1, 1, 1],
+    gap="large"
+)
+
+    with col1:
+        st.html("""
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Sales Analysis</h3>
+            <p>
+                Explore revenue trends, top-selling products,
+                country performance, and daily sales insights.
+            </p>
+        </div>
+        """)
+
+    with col2:
+        st.html("""
+        <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>Machine Learning</h3>
+            <p>
+                Estimate future revenue using Linear Regression
+                and Random Forest prediction models.
+            </p>
+        </div>
+        """)
+
+    with col3:
+        st.html("""
+        <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Model Evaluation</h3>
+            <p>
+                Compare prediction accuracy using MAE, MSE,
+                RMSE, and R² Score metrics.
+            </p>
+        </div>
+        """)
+
+   
+    
+    # FEATURE CARDS - ELEGANT ICONS
+    col1, col2, col3 = st.columns(3, gap="large")
+
+    with col1:
+        st.html("""
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24"
+                     fill="none" stroke="#52677D"
+                     stroke-width="1.5" stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M3 3v18h18"/>
+                    <path d="m7 14 4-4 4 3 6-7"/>
+                </svg>
+            </div>
+            <h3>Sales Analysis</h3>
+            <p>Understand sales performance, discover product trends,
+            and explore business growth through historical data.</p>
+        </div>
+        """)
+
+    with col2:
+        st.html("""
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24"
+                     fill="none" stroke="#52677D"
+                     stroke-width="1.5" stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <circle cx="12" cy="5" r="2"/>
+                    <circle cx="5" cy="18" r="2"/>
+                    <circle cx="19" cy="18" r="2"/>
+                    <path d="M12 7v4"/>
+                    <path d="M12 11 5 16"/>
+                    <path d="m12 11 7 5"/>
+                </svg>
+            </div>
+            <h3>Machine Learning</h3>
+            <p>Explore revenue estimates powered by Linear Regression
+            and Random Forest models.</p>
+        </div>
+        """)
+
+    with col3:
+        st.html("""
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24"
+                     fill="none" stroke="#52677D"
+                     stroke-width="1.5" stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M4 19V5"/>
+                    <path d="M4 19h17"/>
+                    <rect x="7" y="12" width="3" height="5" rx="0.5"/>
+                    <rect x="13" y="8" width="3" height="9" rx="0.5"/>
+                    <path d="m7 9 4-3 4 1 5-4"/>
+                </svg>
+            </div>
+            <h3>Model Evaluation</h3>
+            <p>Measure model performance and compare prediction
+            accuracy through reliable evaluation metrics.</p>
+        </div>
+        """)
+
+    st.write("")
+
+
+    st.markdown("""
+        <div class="footer-text">
+            Mall E-Commerce Analytics | UAS Machine Learning
+            | Dataset: UCI Online Retail
+        </div>
+    """, unsafe_allow_html=True)
+
+# =====================================
 # NAVIGASI APLIKASI
 # =====================================
+
+landing = st.Page(
+    landing_page,
+    title="Home",
+    icon="🏡",
+    default=True
+)
 
 dashboard_page = st.Page(
     dashboard,
     title="Dashboard",
     icon="🏠",
-    default=True
+    default=False
 )
 
 analisis_page = st.Page(
@@ -536,6 +787,7 @@ evaluasi_page = st.Page(
 navigation = st.navigation(
     {
         "MENU UTAMA": [
+            landing,
             dashboard_page,
             analisis_page
         ],
