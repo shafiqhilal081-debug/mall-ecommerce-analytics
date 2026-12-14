@@ -34,18 +34,23 @@ daily, evaluation = load_data()
 # MEMBACA MODEL MACHINE LEARNING
 # =====================================
 
+
 @st.cache_resource
 def load_models():
 
     linear_model = joblib.load(
-        "data/linear_regression.pkl"
+        "data/linear_regression_final.pkl"
     )
 
     random_forest_model = joblib.load(
-        "data/random_forest.pkl"
+        "data/random_forest_final.pkl"
     )
 
     return linear_model, random_forest_model
+
+
+linear_model, random_forest_model = load_models()
+
 
 
 linear_model, random_forest_model = load_models()
