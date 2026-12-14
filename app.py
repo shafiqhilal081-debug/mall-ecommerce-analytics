@@ -52,6 +52,58 @@ linear_model, random_forest_model = load_models()
 
 
 # =====================================
+# KOMPONEN IKON SVG
+# =====================================
+
+ICONS = {
+    "home": '<path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-8h6v8"/>',
+    "dashboard": '<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/>',
+    "chart": '<path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 6-7"/>',
+    "calendar": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+    "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',
+    "package": '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 8 9 5 9-5M3 8v9l9 5 9-5V8M12 13v9"/>',
+    "brain": '<path d="M12 18V5"/><path d="M9 5a3 3 0 0 0-6 1 3 3 0 0 0 1 5 3 3 0 0 0 2 6 3 3 0 0 0 3 3"/><path d="M15 5a3 3 0 0 1 6 1 3 3 0 0 1-1 5 3 3 0 0 1-2 6 3 3 0 0 1-3 3"/>',
+    "evaluation": '<path d="M4 19V5M4 19h17"/><rect x="7" y="12" width="3" height="5"/><rect x="13" y="8" width="3" height="9"/><path d="m7 9 4-3 4 1 5-4"/>',
+    "filter": '<path d="M4 7h16M7 12h10m-7 5h4"/><circle cx="8" cy="7" r="2"/><circle cx="15" cy="12" r="2"/>',
+    "forecast": '<path d="M3 17 9 11l4 4 8-9"/><path d="M15 6h6v6"/>',
+    "trophy": '<path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"/>',
+    "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>'
+}
+
+
+def svg_icon(name, size=22):
+    path = ICONS.get(name, ICONS["info"])
+
+    return f"""
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="{size}" height="{size}"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="#52677D"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         style="display:inline-block;vertical-align:middle;margin-right:9px;">
+        {path}
+    </svg>
+    """
+
+
+def section_title(icon_name, title):
+    st.markdown(
+        f"""
+        <div style="display:flex;align-items:center;
+                    gap:2px;font-size:23px;font-weight:650;
+                    color:#172554;margin:12px 0 16px;">
+            {svg_icon(icon_name, 25)}
+            <span>{title}</span>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+
+# =====================================
 # HALAMAN 1: DASHBOARD
 # =====================================
 
@@ -565,10 +617,31 @@ def landing_page():
             box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
         }
 
-        .feature-icon {
-            font-size: 30px;
-            margin-bottom: 18px;
-        }
+.feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 18px;
+    color: #52677D;
+    font-size: 32px;
+    font-weight: 400;
+}
+
+
+.feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 18px;
+    color: #52677D;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1;
+}
 
         .feature-card h3 {
             color: #172554;
@@ -629,117 +702,40 @@ def landing_page():
         unsafe_allow_html=True
     )
 
-    
     # FEATURE CARDS
-    col1, col2, col3 = st.columns(
-    [1, 1, 1],
-    gap="large"
-)
-
-    with col1:
-        st.html("""
-        <div class="feature-card">
-            <div class="feature-icon">📊</div>
-            <h3>Sales Analysis</h3>
-            <p>
-                Explore revenue trends, top-selling products,
-                country performance, and daily sales insights.
-            </p>
-        </div>
-        """)
-
-    with col2:
-        st.html("""
-        <div class="feature-card">
-            <div class="feature-icon">🤖</div>
-            <h3>Machine Learning</h3>
-            <p>
-                Estimate future revenue using Linear Regression
-                and Random Forest prediction models.
-            </p>
-        </div>
-        """)
-
-    with col3:
-        st.html("""
-        <div class="feature-card">
-            <div class="feature-icon">📈</div>
-            <h3>Model Evaluation</h3>
-            <p>
-                Compare prediction accuracy using MAE, MSE,
-                RMSE, and R² Score metrics.
-            </p>
-        </div>
-        """)
-
-   
-    
-    # FEATURE CARDS - ELEGANT ICONS
     col1, col2, col3 = st.columns(3, gap="large")
 
     with col1:
-        st.html("""
+        st.markdown("""
         <div class="feature-card">
-            <div class="feature-icon">
-                <svg width="32" height="32" viewBox="0 0 24 24"
-                     fill="none" stroke="#52677D"
-                     stroke-width="1.5" stroke-linecap="round"
-                     stroke-linejoin="round">
-                    <path d="M3 3v18h18"/>
-                    <path d="m7 14 4-4 4 3 6-7"/>
-                </svg>
-            </div>
+            <div class="feature-icon">📈</div>
             <h3>Sales Analysis</h3>
             <p>Understand sales performance, discover product trends,
             and explore business growth through historical data.</p>
         </div>
-        """)
+        """, unsafe_allow_html=True)
 
     with col2:
-        st.html("""
+        st.markdown("""
         <div class="feature-card">
-            <div class="feature-icon">
-                <svg width="32" height="32" viewBox="0 0 24 24"
-                     fill="none" stroke="#52677D"
-                     stroke-width="1.5" stroke-linecap="round"
-                     stroke-linejoin="round">
-                    <circle cx="12" cy="5" r="2"/>
-                    <circle cx="5" cy="18" r="2"/>
-                    <circle cx="19" cy="18" r="2"/>
-                    <path d="M12 7v4"/>
-                    <path d="M12 11 5 16"/>
-                    <path d="m12 11 7 5"/>
-                </svg>
-            </div>
+            <div class="feature-icon">🤖</div>
             <h3>Machine Learning</h3>
             <p>Explore revenue estimates powered by Linear Regression
             and Random Forest models.</p>
         </div>
-        """)
+        """, unsafe_allow_html=True)
 
     with col3:
-        st.html("""
+        st.markdown("""
         <div class="feature-card">
-            <div class="feature-icon">
-                <svg width="32" height="32" viewBox="0 0 24 24"
-                     fill="none" stroke="#52677D"
-                     stroke-width="1.5" stroke-linecap="round"
-                     stroke-linejoin="round">
-                    <path d="M4 19V5"/>
-                    <path d="M4 19h17"/>
-                    <rect x="7" y="12" width="3" height="5" rx="0.5"/>
-                    <rect x="13" y="8" width="3" height="9" rx="0.5"/>
-                    <path d="m7 9 4-3 4 1 5-4"/>
-                </svg>
-            </div>
+            <div class="feature-icon">📊</div>
             <h3>Model Evaluation</h3>
             <p>Measure model performance and compare prediction
             accuracy through reliable evaluation metrics.</p>
         </div>
-        """)
+        """, unsafe_allow_html=True)
 
     st.write("")
-
 
     st.markdown("""
         <div class="footer-text">
