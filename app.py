@@ -783,4 +783,61 @@ navigation = st.navigation(
     }
 )
 
+
+
+# =====================================
+# IDENTITAS KELOMPOK
+# =====================================
+
+with st.sidebar:
+    st.markdown(
+        """
+        <style>
+        .team-identity {
+            margin-top: 2rem;
+            padding-top: 1.15rem;
+            border-top: 1px solid rgba(128, 128, 128, 0.35);
+            color: inherit;
+        }
+        .team-identity .team-label {
+            font-size: 0.78rem;
+            font-weight: 750;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.75rem;
+            opacity: 0.9;
+        }
+        .team-identity .team-campus {
+            font-size: 0.76rem;
+            line-height: 1.55;
+            opacity: 0.72;
+            margin-bottom: 0.9rem;
+        }
+        .team-identity .team-member {
+            font-size: 0.76rem;
+            line-height: 1.55;
+            margin: 0 0 0.65rem;
+            overflow-wrap: anywhere;
+            opacity: 0.88;
+        }
+        </style>
+        <div class="team-identity">
+            <div class="team-label">KELOMPOK 8</div>
+            <div class="team-campus">
+                05TPLE012 | Teknik Informatika<br>
+                Universitas Pamulang
+            </div>
+            <div class="team-member">
+                Muhamad Rafli Agustian<br>
+                241011402238
+            </div>
+            <div class="team-member">
+                Shafiq Hilal Mustofa<br>
+                241011402965
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+
 navigation.run()
