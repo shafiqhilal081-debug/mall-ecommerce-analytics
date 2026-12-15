@@ -785,6 +785,7 @@ navigation = st.navigation(
 
 
 
+
 # =====================================
 # IDENTITAS KELOMPOK
 # =====================================
@@ -795,49 +796,85 @@ with st.sidebar:
         <style>
         .team-identity {
             margin-top: 2rem;
-            padding-top: 1.15rem;
+            padding-top: 1rem;
             border-top: 1px solid rgba(128, 128, 128, 0.35);
             color: inherit;
         }
-        .team-identity .team-label {
+
+        .team-label {
             font-size: 0.78rem;
             font-weight: 750;
             letter-spacing: 0.08em;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .team-campus {
+            display: grid;
+            grid-template-columns: 0.78fr 1.08fr 1.25fr;
+            align-items: center;
+            text-align: center;
+            padding: 0.5rem 0;
+            margin-bottom: 0.55rem;
+            border-top: 1px solid rgba(128, 128, 128, 0.35);
+            border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+            font-size: 0.62rem;
+            line-height: 1.35;
+            opacity: 0.82;
+        }
+
+        .team-member {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            font-size: 0.68rem;
+            line-height: 1.45;
+            margin-bottom: 0.5rem;
             opacity: 0.9;
         }
-        .team-identity .team-campus {
-            font-size: 0.76rem;
-            line-height: 1.55;
-            opacity: 0.72;
-            margin-bottom: 0.9rem;
+
+        .team-campus span + span,
+        .team-member span + span {
+            border-left: 1px solid rgba(128, 128, 128, 0.45);
+            padding-left: 0.35rem;
+            margin-left: 0.35rem;
         }
-        .team-identity .team-member {
-            font-size: 0.76rem;
-            line-height: 1.55;
-            margin: 0 0 0.65rem;
+
+        .team-campus span {
             overflow-wrap: anywhere;
-            opacity: 0.88;
+        }
+
+        .team-member span:first-child {
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+
+        .team-member span:last-child {
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
         }
         </style>
+
         <div class="team-identity">
             <div class="team-label">KELOMPOK 8</div>
+
             <div class="team-campus">
-                05TPLE012 | Teknik Informatika<br>
-                Universitas Pamulang
+                <span>05TPLE012</span>
+                <span>Teknik Informatika</span>
+                <span>Universitas Pamulang</span>
             </div>
+
             <div class="team-member">
-                Muhamad Rafli Agustian<br>
-                241011402238
+                <span>Muhamad Rafli Agustian</span>
+                <span>241011402238</span>
             </div>
+
             <div class="team-member">
-                Shafiq Hilal Mustofa<br>
-                241011402965
+                <span>Shafiq Hilal Mustofa</span>
+                <span>241011402965</span>
             </div>
         </div>
         """,
         unsafe_allow_html=True
     )
-
 
 navigation.run()
